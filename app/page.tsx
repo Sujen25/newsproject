@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { io } from "next/cache";
+
 const categories = ["World", "Politics", "Business", "Technology", "Science", "Sports", "Culture"];
 
 const stories = [
@@ -25,9 +28,6 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <a href="#subscribe" className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">
-            Subscribe
-          </a>
         </div>
       </header>
 
@@ -105,10 +105,19 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-zinc-200 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800">
-        © {new Date().getFullYear()} NewsProject. All rights reserved.
+        ©{" "}
+        <Suspense fallback={<span className="inline-block w-[4ch]" />}>
+          <CurrentYear />
+        </Suspense>{" "}
+        NewsProject. All rights reserved.
       </footer>
     </div>
   );
+}
+
+async function CurrentYear() {
+  await io();
+  return <>{new Date().getFullYear()}</>;
 }
 
 function Card({ category, title, excerpt, time }: (typeof stories)[number]) {
