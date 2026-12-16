@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { io } from "next/cache";
 
@@ -27,6 +28,9 @@ export default function Home() {
                 {c}
               </a>
             ))}
+            <Link href="/horoscope" className="hover:text-zinc-950 dark:hover:text-white">
+              Horoscope
+            </Link>
           </nav>
         </div>
       </header>
