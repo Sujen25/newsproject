@@ -108,6 +108,7 @@ export const commentsTable = pgTable(
       .notNull()
       .references(() => articlesTable.id, { onDelete: "cascade" }),
     userId: varchar({ length: 255 }).notNull(),
+    userName: varchar({ length: 255 }).notNull().default("Anonymous"),
     parentId: integer().references((): AnyPgColumn => commentsTable.id, {
       onDelete: "cascade",
     }),
@@ -122,6 +123,21 @@ export const commentsTable = pgTable(
   (t) => [
     index("comments_article_id_idx").on(t.articleId),
     index("comments_user_id_idx").on(t.userId),
+  ],
+);
+
+export const articleLikesTable = pgTable(
+  "article_likes",
+  {
+    userId: varchar({ length: 255 }).notNull(),
+    articleId: integer()
+      .notNull()
+      .references(() => articlesTable.id, { onDelete: "cascade" }),
+    createdAt: timestamp().notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.articleId] }),
+    index("article_likes_article_id_idx").on(t.articleId),
   ],
 );
 
